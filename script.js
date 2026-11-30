@@ -198,3 +198,21 @@ document.querySelectorAll(".nav a").forEach((link) =>
       .setAttribute("aria-expanded", "false");
   }),
 );
+const collectionNav = document.querySelector(".collection-nav");
+const collectionTrigger = document.querySelector(".collection-trigger");
+collectionTrigger.addEventListener("click", () => {
+  const open = collectionNav.classList.toggle("menu-open");
+  collectionTrigger.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("click", (e) => {
+  if (!collectionNav.contains(e.target)) {
+    collectionNav.classList.remove("menu-open");
+    collectionTrigger.setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    collectionNav.classList.remove("menu-open");
+    collectionTrigger.setAttribute("aria-expanded", "false");
+  }
+});

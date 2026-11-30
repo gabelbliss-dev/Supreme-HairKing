@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <title>Shop All Hair — Supreme HairKing</title>
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="shop-page">
+    <div class="utility"><span>PREMIUM HAIR, MADE FOR YOUR LOOK</span><div><a href="#track">TRACK ORDER</a><a href="#help">HELP</a></div></div>
+    <header class="site-header">
+      <div class="main-header">
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <a class="brand" href="index.html" aria-label="Supreme HairKing home"><img class="header-logo" src="images/logo.png" alt="Supreme HairKing" /></a>
+        <label class="search"><span>⌕</span><input id="shop-search" type="search" placeholder="Search hair, bundles, closures..." /></label>
+        <div class="header-actions"><a href="account.html" aria-label="Account">♙</a><a href="#wishlist" aria-label="Wishlist">♡</a><a href="#cart" aria-label="Shopping bag">♧</a></div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">HOME</a><a class="selected" href="shop.html">SHOP</a>
+        <div class="collection-nav"><button class="collection-trigger" type="button" aria-expanded="false" aria-controls="collection-menu">COLLECTIONS⌄</button>
+          <div class="collection-menu" id="collection-menu"><div class="collection-links">
+            <a href="shop.html?collection=straight"><img src="images/Bone Straight.jpg" alt=""><span><b>BONE STRAIGHT</b><small>Sleek and silky</small></span></a>
+            <a href="shop.html?collection=wave"><img src="images/bounce.jpg" alt=""><span><b>BODY WAVE</b><small>Soft flowing waves</small></span></a>
+            <a href="shop.html?collection=deep"><img src="images/Loose Deep Wave Human Hair Bundles and Closure Loose Wave Bundles With Lace Closure Big.jpg" alt=""><span><b>DEEP WAVE</b><small>Defined texture</small></span></a>
+            <a href="shop.html?collection=curly"><img src="images/pixie curl.jpg" alt=""><span><b>CURLY BUNDLES</b><small>Full natural curls</small></span></a>
+            <a href="shop.html?collection=coloured"><img src="images/XCCOCO Hair Ombre Honey Blonde Straight Weave Dark….jpg" alt=""><span><b>COLOURED HAIR</b><small>Make a statement</small></span></a>
+            <div class="collection-shopby"><b>SHOP BY</b><a href="shop.html?sort=new">New arrivals</a><a href="shop.html?sort=popular">Best sellers</a><a href="shop.html">View all collections ↗</a></div>
+          </div><a class="collection-feature" href="shop.html?collection=straight"><img src="images/Bone Straight.jpg" alt="Bone Straight Bundles"><span><small>FEATURED COLLECTION</small><b>BONE STRAIGHT</b><em>Shop the look ↗</em></span></a></div>
+        </div>
+        <a href="gallery.html">GALLERY</a><a href="index.html#contact">CONTACT</a><a class="account-nav" href="account.html">LOG IN / SIGN UP</a>
+      </nav>
+    </header>
+    <main class="shop-main">
+      <div class="shop-breadcrumb"><a href="index.html">HOME</a><span>/</span><span>SHOP</span></div>
+      <section class="shop-banner"><div><small>NEW SEASON · PREMIUM HUMAN HAIR</small><h1>SHOP ALL HAIR</h1><p>Explore textures, lengths and shades selected for your next look.</p></div><div class="shop-sort"><b id="shop-count">5 products</b><label for="shop-sort">SORT</label><select id="shop-sort"><option value="popular">Most popular</option><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></section>
+      <div class="shop-layout">
+        <aside class="shop-filters"><b class="filter-title">FILTERS</b><section><h2>COLLECTION</h2><label><input type="checkbox" value="straight"> Straight <i>1</i></label><label><input type="checkbox" value="wave"> Wave <i>2</i></label><label><input type="checkbox" value="deep"> Deep wave <i>1</i></label><label><input type="checkbox" value="curly"> Curly <i>1</i></label><label><input type="checkbox" value="coloured"> Coloured <i>1</i></label></section><section><h2>TEXTURE</h2><label><input type="checkbox" value="straight"> Straight</label><label><input type="checkbox" value="wave"> Wavy</label><label><input type="checkbox" value="curly"> Curly</label></section><section><h2>PRICE</h2><label class="price-filter">Up to $100<input id="max-price" type="range" min="0" max="200" value="200"><span id="price-value">$200</span></label></section><button class="clear-filters" type="button">CLEAR FILTERS</button></aside>
+        <section class="shop-results"><div class="shop-mobile-filter"><button type="button" id="filter-toggle">FILTERS +</button><span id="shop-count-mobile">5 products</span></div><div class="product-grid shop-grid" id="shop-grid"></div></section>
+      </div>
+    </main>
+    <script src="shop.js"></script>
+  </body>
+</html>
