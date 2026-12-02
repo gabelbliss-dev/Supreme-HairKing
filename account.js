@@ -74,7 +74,7 @@ document.querySelector("#forgot-link").addEventListener("click", async (event) =
   showMessage("Sending password reset email…");
   try {
     const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}${location.pathname}` });
-    if (error) return showMessage(error.message, true);
+    if (error) return showMessage(authErrorMessage(error), true);
     showMessage("If an account exists for that email, a password reset link is on its way. Check your inbox.");
   } catch {
     showMessage("Could not connect to account services. Please try again.", true);
@@ -84,6 +84,23 @@ document.querySelector("#forgot-link").addEventListener("click", async (event) =
 function showMessage(text, isError = false) {
   message.textContent = text;
   message.style.color = isError ? "#a54838" : "#41482d";
+}
+
+function authErrorMessage(error) {
+  const detail = error?.message || "";
+  if (/invalid login credentials/i.test(detail)) {
+    return "Email or password is incorrect. If you just signed up, confirm your email first, then try again.";
+  }
+  if (/email not confirmed/i.test(detail)) {
+    return "Please confirm your email from the link we sent before signing in.";
+  }
+  if (/invalid api key/i.test(detail)) {
+    return "Supabase rejected the publishable key. Copy the project's publishable key into supabase-config.js.";
+  }
+  if (/failed to fetch|networkerror|load failed/i.test(detail)) {
+    return "Could not reach Supabase. Check the project URL and key, and open the site over HTTPS.";
+  }
+  return detail || "Sign-in failed. Please try again.";
 }
 
 form.addEventListener("submit", async (event) => {
@@ -97,37 +114,37 @@ form.addEventListener("submit", async (event) => {
   let error;
 
   try {
-  if (mode === "signup") {
-    const result = await client.auth.signUp({
-      email: document.querySelector("#email").value.trim(),
-      password: document.querySelector("#password").value,
-      options: {
-        data: { full_name: document.querySelector("#full-name").value.trim() },
-        emailRedirectTo: `${location.origin}${location.pathname}`,
-      },
-    });
-    error = result.error;
-    if (!error) {
-      if (result.data.session) showSignedIn(result.data.user);
-      else showMessage("Account created. Check your email for a confirmation link before signing in.");
+    if (mode === "signup") {
+      const result = await client.auth.signUp({
+        email: document.querySelector("#email").value.trim(),
+        password: document.querySelector("#password").value,
+        options: {
+          data: { full_name: document.querySelector("#full-name").value.trim() },
+          emailRedirectTo: `${location.origin}${location.pathname}`,
+        },
+      });
+      error = result.error;
+      if (!error) {
+        if (result.data.session) showSignedIn(result.data.user);
+        else showMessage("Account created. Check your email for a confirmation link before signing in.");
+      }
+    } else if (mode === "reset") {
+      const result = await client.auth.updateUser({ password: document.querySelector("#password").value });
+      error = result.error;
+      if (!error) {
+        showMessage("Your password has been updated.");
+        showSignedIn(result.data.user);
+      }
+    } else {
+      const result = await client.auth.signInWithPassword({
+        email: document.querySelector("#email").value.trim(),
+        password: document.querySelector("#password").value,
+      });
+      error = result.error;
+      if (!error) showSignedIn(result.data.user);
     }
-  } else if (mode === "reset") {
-    const result = await client.auth.updateUser({ password: document.querySelector("#password").value });
-    error = result.error;
-    if (!error) {
-      showMessage("Your password has been updated.");
-      showSignedIn(result.data.user);
-    }
-  } else {
-    const result = await client.auth.signInWithPassword({
-      email: document.querySelector("#email").value.trim(),
-      password: document.querySelector("#password").value,
-    });
-    error = result.error;
-    if (!error) showSignedIn(result.data.user);
-  }
 
-  if (error) showMessage(error.message, true);
+    if (error) showMessage(authErrorMessage(error), true);
   } catch {
     showMessage("Could not connect to account services. Please try again.", true);
   }
@@ -145,7 +162,7 @@ document.querySelector("#sign-out-account").addEventListener("click", async () =
 });
 
 if (!client) {
-  showMessage("Account services are not configured yet. Add the Supabase project details to enable sign in and sign up.", true);
+  showMessage(window.SUPABASE_CONFIG_ERROR || "Account services are not configured yet. Add the Supabase project details to enable sign in and sign up.", true);
 } else {
   client.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
