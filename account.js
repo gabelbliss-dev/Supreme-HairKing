@@ -149,7 +149,7 @@ form.addEventListener("submit", async (event) => {
     showMessage("Could not connect to account services. Please try again.", true);
   }
   submit.disabled = false;
-  if (mode !== "signed-in") submit.textContent = originalText;
+  submit.textContent = originalText;
 });
 
 document.querySelector("#sign-out-account").addEventListener("click", async () => {
