@@ -1,9 +1,10 @@
 // Supabase project URL and publishable key are safe to use in the browser.
 // Never put a secret/service-role key in this file.
 window.SUPABASE_CONFIG = {
-  url: "https://supabase.co",
+  url: "https://khsgttpnydscskeqbpun.supabase.co",
   publishableKey: "sb_publishable_o2IEO1mZ7KBUZ03dlimF7Q_qIH3Ktzp",
 };
+
 
 window.createSupabaseClient = () => {
   const config = window.SUPABASE_CONFIG;
