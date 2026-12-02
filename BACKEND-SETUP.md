@@ -6,7 +6,8 @@ The site uses Supabase Auth, Postgres, and Storage. Admins sign in at `admin.htm
 
 1. Create a Supabase project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor**, paste in `supabase-schema.sql`, and run it.
-3. Open **Project Settings → API**. Copy the Project URL and publishable key into `supabase-config.js`:
+3. In **SQL Editor**, run `admin-dashboard-schema.sql` after the first schema. This adds products, inventory, customer profiles, order records, discount codes, and storefront settings.
+4. Open **Project Settings → API**. Copy the Project URL and publishable key into `supabase-config.js`:
 
    ```js
    window.SUPABASE_CONFIG = {
@@ -30,10 +31,12 @@ The site uses Supabase Auth, Postgres, and Storage. Admins sign in at `admin.htm
 
 Only users in `admin_users` can upload, replace, or remove images. Customer sign-up and login are available at `account.html`; these accounts do not receive admin permissions.
 
-Customer sign-up is enabled through the account page. If email confirmation is enabled in **Authentication → Providers → Email**, customers must confirm before they can sign in. Add your deployed site URL (and local development URL) under **Authentication → URL Configuration → Redirect URLs** so confirmation and password-reset links can return to `account.html`. Supabase's default email service is suitable for trying the flow; production stores should configure custom SMTP for reliable delivery.
+Customer sign-up is enabled through the account page and collects a phone/WhatsApp number for the directory. If email confirmation is enabled in **Authentication → Providers → Email**, customers must confirm before they can sign in. Add your deployed site URL (and local development URL) under **Authentication → URL Configuration → Redirect URLs** so confirmation and password-reset links can return to `account.html`. Supabase's default email service is suitable for trying the flow; production stores should configure custom SMTP for reliable delivery.
+
+The dashboard calculates sales from orders marked paid and lets admins update fulfillment. This storefront still has no checkout/payment provider, so no order or payment rows will appear until checkout securely writes them to Supabase. Discount codes can be managed in the dashboard; applying them at checkout also needs checkout integration.
 
 ## Publish
 
-Serve or deploy the project as a website (the pages need an HTTP/HTTPS origin; opening the HTML directly as a local file is not supported for Supabase auth). Publish the updated HTML, CSS, and JavaScript files together. Open `/admin.html`, sign in with the admin account, then upload a gallery image or replace a product image. The uploads are stored in Supabase Storage and show up on the public site after its media catalog loads.
+Serve or deploy the project as a website (the pages need an HTTP/HTTPS origin; opening the HTML directly as a local file is not supported for Supabase auth). Publish the updated HTML, CSS, JavaScript, and SQL files together. Open `/admin.html`, sign in with the admin account, then manage products, banners, gallery images, discount codes, orders, and customers. Product catalog and storefront banner changes load for public visitors after the shared store data is fetched.
 
 The image bucket is public so product and gallery images can load without a visitor account. Upload, replacement, and deletion remain restricted by the Storage and database policies in `supabase-schema.sql`.

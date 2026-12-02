@@ -1,4 +1,4 @@
-const products = [
+let products = [
   {
     name: "Bone Straight Bundles",
     category: "HUMAN HAIR · STRAIGHT",
@@ -54,12 +54,11 @@ const products = [
   },
 ];
 const cart = [];
-const usd = new Intl.NumberFormat("en-US", {
+const formatPrice = (n, currency = "USD") => new Intl.NumberFormat(currency === "NGN" ? "en-NG" : "en-US", {
   style: "currency",
-  currency: "USD",
+  currency,
   maximumFractionDigits: 0,
-});
-const formatPrice = (n) => usd.format(n);
+}).format(n);
 const escapeHtml = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -71,10 +70,11 @@ const escapeHtml = (value) =>
 
 function renderCard(p) {
   const image = window.supremeMedia?.productImage(p.name, p.image) || p.image;
+  const stockBadge = p.stockStatus === "sold_out" ? `<span class="stock-badge sold-out ${p.isNew ? "below-new" : ""}">Sold out</span>` : p.stockStatus === "low_stock" ? `<span class="stock-badge low-stock ${p.isNew ? "below-new" : ""}">Low stock</span>` : "";
   const colors = p.colors
     .map((color) => `<i class="swatch" style="background:${color}"></i>`)
     .join("");
-  return `<article class="product-card"><div class="product-image"><span class="new-badge">New</span><button class="favorite" aria-label="Save ${escapeHtml(p.name)}">♡</button><img src="${image}" alt="${escapeHtml(p.name)}" loading="lazy"></div><p class="product-meta">${p.category}</p><h3>${escapeHtml(p.name)}</h3><div class="price">${formatPrice(p.price)}${p.oldPrice ? `<span class="old-price">${formatPrice(p.oldPrice)}</span>` : ""}</div><div class="swatches">${colors}<span class="color-note">${p.colorNote || ""}</span></div>${p.colorNote ? "" : `<p class="style-count">${p.colors.length} colours</p>`}<button class="quick-add" data-name="${escapeHtml(p.name)}">ADD TO BAG</button></article>`;
+  return `<article class="product-card"><div class="product-image">${p.isNew ? '<span class="new-badge">New</span>' : ""}${stockBadge}<button class="favorite" aria-label="Save ${escapeHtml(p.name)}">♡</button><img src="${image}" alt="${escapeHtml(p.name)}" loading="lazy"></div><p class="product-meta">${p.category}</p><h3>${escapeHtml(p.name)}</h3><div class="price">${formatPrice(p.price, p.currency)}${p.oldPrice ? `<span class="old-price">${formatPrice(p.oldPrice, p.currency)}</span>` : ""}</div><div class="swatches">${colors}<span class="color-note">${p.colorNote || ""}</span></div>${p.colorNote ? "" : `<p class="style-count">${p.colors.length} colours</p>`}<button class="quick-add" data-name="${escapeHtml(p.name)}" ${p.stockStatus === "sold_out" ? "disabled" : ""}>${p.stockStatus === "sold_out" ? "SOLD OUT" : "ADD TO BAG"}</button></article>`;
 }
 function renderProducts() {
   const term = document.querySelector("#search").value.trim().toLowerCase();
@@ -83,11 +83,13 @@ function renderProducts() {
   );
   const best = document.querySelector("#best-grid");
   const fresh = document.querySelector("#new-grid");
-  best.innerHTML = filtered.length
-    ? filtered.slice(0, 4).map(renderCard).join("")
+  const bestProducts = window.supremeMedia?.catalogLoaded() ? filtered.filter((product) => product.isBestSeller).slice(0, 4) : filtered.slice(0, 4);
+  const newProducts = window.supremeMedia?.catalogLoaded() ? filtered.filter((product) => product.isNew) : filtered;
+  best.innerHTML = bestProducts.length
+    ? bestProducts.map(renderCard).join("")
     : '<p class="empty-results">No products found. Try another search.</p>';
-  fresh.innerHTML = filtered.length
-    ? filtered.map(renderCard).join("")
+  fresh.innerHTML = newProducts.length
+    ? newProducts.map(renderCard).join("")
     : '<p class="empty-results">No products found. Try another search.</p>';
 }
 function renderCart() {
@@ -99,12 +101,13 @@ function renderCart() {
     ? cart
         .map(
           (item) =>
-            `<div class="cart-row"><img src="${item.image}" alt=""><div><b>${escapeHtml(item.name)}</b><small>${formatPrice(item.price)} · Qty ${item.qty}${item.size ? ` · Size ${escapeHtml(item.size)}` : ""}</small></div><button class="remove-item" data-name="${escapeHtml(item.name)}" aria-label="Remove ${escapeHtml(item.name)}">×</button></div>`,
+            `<div class="cart-row"><img src="${item.image}" alt=""><div><b>${escapeHtml(item.name)}</b><small>${formatPrice(item.price, item.currency)} · Qty ${item.qty}${item.size ? ` · Size ${escapeHtml(item.size)}` : ""}</small></div><button class="remove-item" data-name="${escapeHtml(item.name)}" aria-label="Remove ${escapeHtml(item.name)}">×</button></div>`,
         )
         .join("")
     : '<p class="empty-results">Your bag is waiting for something good.</p>';
   document.querySelector("#cart-total").textContent = formatPrice(
     cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+    cart.some((item) => item.currency === "NGN") ? "NGN" : "USD",
   );
 }
 function toast(message) {
@@ -122,7 +125,23 @@ function addToCart(product, size = "") {
 }
 renderProducts();
 renderCart();
-document.addEventListener("supreme-media-loaded", renderProducts);
+document.addEventListener("supreme-media-loaded", () => {
+  if (window.supremeMedia?.catalogLoaded()) {
+    products = window.supremeMedia.catalog().map((product) => ({
+      name: product.name,
+      category: `HUMAN HAIR · ${String(product.hair_type).toUpperCase()}`,
+      price: Number(product.price_ngn),
+      currency: "NGN",
+      image: product.public_image,
+      colors: ["#171717", "#5e3a2d"],
+      colorNote: (product.variant_options?.textures || []).join(" · ") || "Hair extensions",
+      isNew: product.is_new_arrival,
+      isBestSeller: product.is_best_seller,
+      stockStatus: product.stock_status === "sold_out" || Number(product.stock_quantity) === 0 ? "sold_out" : product.stock_status === "low_stock" || Number(product.stock_quantity) <= Number(product.low_stock_threshold) ? "low_stock" : "in_stock",
+    }));
+  }
+  renderProducts();
+});
 
 document.querySelector("#search").addEventListener("input", renderProducts);
 document.body.addEventListener("click", (e) => {

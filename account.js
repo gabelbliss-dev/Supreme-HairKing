@@ -24,7 +24,7 @@ function setMode(nextMode) {
   document.querySelector("#password").placeholder = resetting ? "Choose a new password" : "Enter your password";
   document.querySelectorAll(".signup-only").forEach((field) => {
     field.hidden = !signingUp;
-    if (field.id === "full-name") field.required = signingUp;
+    if (field.id === "full-name" || field.id === "phone") field.required = signingUp;
   });
   document.querySelectorAll(".login-only").forEach((field) => { field.hidden = signingUp || resetting; });
   document.querySelector("#terms").required = signingUp;
@@ -119,7 +119,10 @@ form.addEventListener("submit", async (event) => {
         email: document.querySelector("#email").value.trim(),
         password: document.querySelector("#password").value,
         options: {
-          data: { full_name: document.querySelector("#full-name").value.trim() },
+          data: {
+            full_name: document.querySelector("#full-name").value.trim(),
+            phone: document.querySelector("#phone").value.trim(),
+          },
           emailRedirectTo: `${location.origin}${location.pathname}`,
         },
       });

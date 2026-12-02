@@ -17,7 +17,7 @@
   <body>
     <div class="utility">
       <!-- <span>PAY WITH MOBILE MONEY</span> -->
-      <div><a href="#track">TRACK ORDER</a><a href="#help">HELP</a></div>
+      <div><span id="announcement-bar-text" hidden></span><a href="#track">TRACK ORDER</a><a href="#help">HELP</a></div>
     </div>
     <header class="site-header">
       <div class="main-header">
@@ -86,14 +86,15 @@
         </div>
         <div class="hero-product">
           <img
+            id="hero-image"
             src="images/Bone Straight.jpg"
             alt="Bone straight human hair bundles"
           /><span class="product-shadow"></span>
         </div>
         <div class="hero-detail">
           <small>HUMAN HAIR · STRAIGHT</small>
-          <h2>Bone Straight Bundles</h2>
-          <strong>$100</strong><b class="choose-label">CHOOSE YOUR LENGTH</b>
+          <h2 id="hero-product-name">Bone Straight Bundles</h2>
+          <strong id="hero-product-price">$100</strong><b class="choose-label">CHOOSE YOUR LENGTH</b>
           <div class="sizes">
             <button>18</button><button class="active">20</button
             ><button>22</button><button>24</button>
@@ -111,7 +112,7 @@
           ><button aria-label="Next feature">›</button>
         </div>
         <a class="next-product" href="#new-in"
-          ><img src="images/bounce.jpg" alt="" /><span
+          ><img id="promo-banner-image" src="images/bounce.jpg" alt="" /><span
             ><small>NEXT</small><b>Bounce Wave Bundles</b></span
           ></a
         >
