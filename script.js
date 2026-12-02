@@ -54,6 +54,23 @@ let products = [
   },
 ];
 const cart = [];
+const accountLink = document.querySelector(".account-nav");
+const authClient = window.supremeMedia?.client;
+function updateAccountLink(user) {
+  if (!accountLink) return;
+  if (!user) {
+    accountLink.textContent = "LOG IN / SIGN UP";
+    accountLink.setAttribute("aria-label", "Log in or create an account");
+    return;
+  }
+  const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "My Account";
+  accountLink.textContent = name;
+  accountLink.setAttribute("aria-label", `Account for ${name}`);
+}
+if (authClient) {
+  authClient.auth.getSession().then(({ data }) => updateAccountLink(data.session?.user || null));
+  authClient.auth.onAuthStateChange((_event, session) => updateAccountLink(session?.user || null));
+}
 const formatPrice = (n, currency = "USD") => new Intl.NumberFormat(currency === "NGN" ? "en-NG" : "en-US", {
   style: "currency",
   currency,

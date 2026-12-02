@@ -184,7 +184,7 @@ if (!client) {
     }
   });
   client.auth.getSession().then(({ data }) => {
-    if (data.session?.user && !recoveryMode) goToHomepage();
+    if (data.session?.user && !recoveryMode) showSignedIn(data.session.user);
   }).catch(() => showMessage("Could not check your account session. Please refresh the page.", true));
 }
 
