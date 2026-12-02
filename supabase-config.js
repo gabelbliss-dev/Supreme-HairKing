@@ -8,5 +8,11 @@ window.SUPABASE_CONFIG = {
 window.createSupabaseClient = () => {
   const config = window.SUPABASE_CONFIG;
   if (!window.supabase || !config?.url || !config?.publishableKey) return null;
+  try {
+    const projectUrl = new URL(config.url);
+    if (projectUrl.protocol !== "https:" || projectUrl.hostname === "supabase.co") return null;
+  } catch {
+    return null;
+  }
   return window.supabase.createClient(config.url, config.publishableKey);
 };

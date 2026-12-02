@@ -23,7 +23,7 @@
         <a class="mobile-back" href="index.html">← Back to shop</a>
         <p class="account-kicker">WELCOME TO THE SUPREME HAIRKING COMMUNITY</p>
         <h2 id="form-title">Welcome back</h2>
-        <p class="account-intro" id="form-intro">Sign in to view your orders and save your favourites.</p>
+        <p class="account-intro" id="form-intro">Sign in to manage your account and shop with Supreme HairKing.</p>
         <div class="account-tabs" role="tablist" aria-label="Account options">
           <button type="button" class="account-tab active" id="login-tab" role="tab" aria-selected="true">Log in</button>
           <button type="button" class="account-tab" id="signup-tab" role="tab" aria-selected="false">Create account</button>
@@ -33,16 +33,20 @@
           <input class="signup-only" id="full-name" name="name" type="text" autocomplete="name" placeholder="Your full name" hidden />
           <label for="email">Email address</label>
           <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-          <label for="password">Password</label>
+          <label for="password" id="password-label">Password</label>
           <div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" required /><button type="button" id="toggle-password" aria-label="Show password">Show</button></div>
-          <div class="form-options login-only"><label class="remember"><input type="checkbox" name="remember" /> Remember me</label><a href="#forgot" id="forgot-link">Forgot password?</a></div>
+          <div class="form-options login-only"><a href="#forgot" id="forgot-link">Forgot password?</a></div>
           <label class="terms signup-only" hidden><input type="checkbox" id="terms" /> I agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a></label>
           <button class="account-submit" type="submit" id="submit-label">LOG IN</button>
+          <a class="reset-cancel" id="reset-cancel" href="#login" hidden>Back to log in</a>
           <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
         </form>
+        <div class="account-status" id="account-status" hidden><span class="signed-in-mark">✓</span><b>You're signed in</b><p id="signed-in-email"></p><button id="sign-out-account" type="button">SIGN OUT</button></div>
         <p class="account-footnote">Secure account access for a more personal shopping experience.</p>
       </section>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="account.js"></script>
   </body>
 </html>

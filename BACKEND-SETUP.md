@@ -28,7 +28,9 @@ The site uses Supabase Auth, Postgres, and Storage. Admins sign in at `admin.htm
    values ('PASTE_AUTH_USER_UUID_HERE');
    ```
 
-Only users in `admin_users` can upload, replace, or remove images. Do not enable public sign-ups unless you intend to offer customer accounts too.
+Only users in `admin_users` can upload, replace, or remove images. Customer sign-up and login are available at `account.html`; these accounts do not receive admin permissions.
+
+Customer sign-up is enabled through the account page. If email confirmation is enabled in **Authentication → Providers → Email**, customers must confirm before they can sign in. Add your deployed site URL (and local development URL) under **Authentication → URL Configuration → Redirect URLs** so confirmation and password-reset links can return to `account.html`. Supabase's default email service is suitable for trying the flow; production stores should configure custom SMTP for reliable delivery.
 
 ## Publish
 
