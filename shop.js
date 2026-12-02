@@ -23,7 +23,7 @@ function renderShop() {
   if (sort === "new") matches.reverse();
   document.querySelector("#shop-count").textContent = `${matches.length} ${matches.length === 1 ? "product" : "products"}`;
   document.querySelector("#shop-count-mobile").textContent = `${matches.length} ${matches.length === 1 ? "product" : "products"}`;
-  shopGrid.innerHTML = matches.length ? matches.map((product) => `<article class="product-card"><div class="product-image"><span class="new-badge">New</span><button class="favorite" aria-label="Save ${product.name}">♡</button><img src="${product.image}" alt="${product.name}" loading="lazy"></div><p class="product-meta">HUMAN HAIR · ${product.category}</p><h3>${product.name}</h3><div class="price">${money(product.price)}</div><div class="swatches">${product.colors.map((color) => `<i class="swatch" style="background:${color}"></i>`).join("")}<span class="color-note">${product.colors.length} colours</span></div><button class="quick-add" type="button">VIEW PRODUCT</button></article>`).join("") : '<p class="empty-results">No hair found. Try another collection or clear your filters.</p>';
+  shopGrid.innerHTML = matches.length ? matches.map((product) => { const image = window.supremeMedia?.productImage(product.name, product.image) || product.image; return `<article class="product-card"><div class="product-image"><span class="new-badge">New</span><button class="favorite" aria-label="Save ${product.name}">♡</button><img src="${image}" alt="${product.name}" loading="lazy"></div><p class="product-meta">HUMAN HAIR · ${product.category}</p><h3>${product.name}</h3><div class="price">${money(product.price)}</div><div class="swatches">${product.colors.map((color) => `<i class="swatch" style="background:${color}"></i>`).join("")}<span class="color-note">${product.colors.length} colours</span></div><button class="quick-add" type="button">VIEW PRODUCT</button></article>`; }).join("") : '<p class="empty-results">No hair found. Try another collection or clear your filters.</p>';
 }
 document.querySelector("#shop-search").addEventListener("input", renderShop);
 document.querySelector("#shop-sort").addEventListener("change", renderShop);
@@ -40,3 +40,4 @@ document.addEventListener("keydown", (event) => { if (event.key === "Escape") { 
 document.querySelector(".menu-toggle").addEventListener("click", (event) => { const open = document.querySelector(".nav").classList.toggle("open"); event.currentTarget.setAttribute("aria-expanded", String(open)); });
 document.querySelector("#filter-toggle").addEventListener("click", () => document.querySelector(".shop-filters").classList.toggle("filters-open"));
 renderShop();
+document.addEventListener("supreme-media-loaded", renderShop);

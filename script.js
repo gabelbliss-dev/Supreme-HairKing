@@ -70,10 +70,11 @@ const escapeHtml = (value) =>
   );
 
 function renderCard(p) {
+  const image = window.supremeMedia?.productImage(p.name, p.image) || p.image;
   const colors = p.colors
     .map((color) => `<i class="swatch" style="background:${color}"></i>`)
     .join("");
-  return `<article class="product-card"><div class="product-image"><span class="new-badge">New</span><button class="favorite" aria-label="Save ${escapeHtml(p.name)}">♡</button><img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy"></div><p class="product-meta">${p.category}</p><h3>${escapeHtml(p.name)}</h3><div class="price">${formatPrice(p.price)}${p.oldPrice ? `<span class="old-price">${formatPrice(p.oldPrice)}</span>` : ""}</div><div class="swatches">${colors}<span class="color-note">${p.colorNote || ""}</span></div>${p.colorNote ? "" : `<p class="style-count">${p.colors.length} colours</p>`}<button class="quick-add" data-name="${escapeHtml(p.name)}">ADD TO BAG</button></article>`;
+  return `<article class="product-card"><div class="product-image"><span class="new-badge">New</span><button class="favorite" aria-label="Save ${escapeHtml(p.name)}">♡</button><img src="${image}" alt="${escapeHtml(p.name)}" loading="lazy"></div><p class="product-meta">${p.category}</p><h3>${escapeHtml(p.name)}</h3><div class="price">${formatPrice(p.price)}${p.oldPrice ? `<span class="old-price">${formatPrice(p.oldPrice)}</span>` : ""}</div><div class="swatches">${colors}<span class="color-note">${p.colorNote || ""}</span></div>${p.colorNote ? "" : `<p class="style-count">${p.colors.length} colours</p>`}<button class="quick-add" data-name="${escapeHtml(p.name)}">ADD TO BAG</button></article>`;
 }
 function renderProducts() {
   const term = document.querySelector("#search").value.trim().toLowerCase();
@@ -121,6 +122,7 @@ function addToCart(product, size = "") {
 }
 renderProducts();
 renderCart();
+document.addEventListener("supreme-media-loaded", renderProducts);
 
 document.querySelector("#search").addEventListener("input", renderProducts);
 document.body.addEventListener("click", (e) => {

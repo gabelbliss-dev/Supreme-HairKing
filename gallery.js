@@ -1,4 +1,4 @@
-const galleryPhotos = [
+let galleryPhotos = [
   { image:"images/Bone Straight.jpg", name:"Bone Straight", texture:"straight", color:"black", type:"bundles" },
   { image:"images/Brown Bone Straight Hair.jpg", name:"Brown Bone Straight", texture:"straight", color:"brown", type:"bundles" },
   { image:"images/Loose Deep Wave Human Hair Bundles and Closure Loose Wave Bundles With Lace Closure Big.jpg", name:"Loose Deep Wave", texture:"wavy", color:"black", type:"bundles" },
@@ -24,8 +24,9 @@ const galleryPhotos = [
 ];
 const grid = document.querySelector("#gallery-grid");
 let activeTexture = "all", activeColor = "all";
+const escapeGalleryText = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 function renderGallery() {
-  grid.innerHTML = galleryPhotos.map((photo, index) => `<button class="gallery-card" data-index="${index}" data-texture="${photo.texture}" data-color="${photo.color}" aria-label="View ${photo.name} photo"><img src="${photo.image}" alt="${photo.name} human hair" loading="lazy"><span class="gallery-card-copy"><small>${photo.texture.toUpperCase()} HAIR</small><b>${photo.name.toUpperCase()}</b><span>${photo.color === "black" ? "Natural black" : photo.color[0].toUpperCase()+photo.color.slice(1)}</span></span><img class="gallery-card-brand" src="images/logo.png" alt="Supreme HairKing"></button>`).join("");
+  grid.innerHTML = galleryPhotos.map((photo, index) => `<button class="gallery-card" data-index="${index}" data-texture="${photo.texture}" data-color="${photo.color}" aria-label="View ${escapeGalleryText(photo.name)} photo"><img src="${photo.image}" alt="${escapeGalleryText(photo.name)} human hair" loading="lazy"><span class="gallery-card-copy"><small>${photo.texture.toUpperCase()} HAIR</small><b>${escapeGalleryText(photo.name.toUpperCase())}</b><span>${photo.color === "black" ? "Natural black" : photo.color[0].toUpperCase()+photo.color.slice(1)}</span></span><img class="gallery-card-brand" src="images/logo.png" alt="Supreme HairKing"></button>`).join("");
   applyFilters();
 }
 function applyFilters() {
@@ -47,3 +48,7 @@ lightbox.addEventListener("click", event => { if (event.target === lightbox) lig
 document.querySelector(".newsletter-form").addEventListener("submit", event => { event.preventDefault(); const toast = document.querySelector(".toast"); toast.textContent = "Thanks for joining the Supreme HairKing list!"; toast.classList.add("show"); event.currentTarget.reset(); setTimeout(() => toast.classList.remove("show"), 2200); });
 document.querySelector(".footer-close").addEventListener("click", () => document.querySelector(".newsletter").remove());
 renderGallery();
+window.supremeMedia?.ready.then(() => {
+  galleryPhotos = [...window.supremeMedia.gallery(), ...galleryPhotos];
+  renderGallery();
+}).catch(() => {});
