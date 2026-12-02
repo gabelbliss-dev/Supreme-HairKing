@@ -83,8 +83,10 @@ function renderProducts() {
   );
   const best = document.querySelector("#best-grid");
   const fresh = document.querySelector("#new-grid");
-  const bestProducts = window.supremeMedia?.catalogLoaded() ? filtered.filter((product) => product.isBestSeller).slice(0, 4) : filtered.slice(0, 4);
-  const newProducts = window.supremeMedia?.catalogLoaded() ? filtered.filter((product) => product.isNew) : filtered;
+  const flaggedBestSellers = window.supremeMedia?.catalogLoaded() ? filtered.filter((product) => product.isBestSeller).slice(0, 4) : [];
+  const flaggedNewArrivals = window.supremeMedia?.catalogLoaded() ? filtered.filter((product) => product.isNew) : [];
+  const bestProducts = flaggedBestSellers.length ? flaggedBestSellers : filtered.slice(0, 4);
+  const newProducts = flaggedNewArrivals.length ? flaggedNewArrivals : filtered;
   best.innerHTML = bestProducts.length
     ? bestProducts.map(renderCard).join("")
     : '<p class="empty-results">No products found. Try another search.</p>';
@@ -127,7 +129,7 @@ renderProducts();
 renderCart();
 document.addEventListener("supreme-media-loaded", () => {
   if (window.supremeMedia?.catalogLoaded()) {
-    products = window.supremeMedia.catalog().map((product) => ({
+    const catalogProducts = window.supremeMedia.catalog().map((product) => ({
       name: product.name,
       category: `HUMAN HAIR · ${String(product.hair_type).toUpperCase()}`,
       price: Number(product.price_ngn),
@@ -139,6 +141,7 @@ document.addEventListener("supreme-media-loaded", () => {
       isBestSeller: product.is_best_seller,
       stockStatus: product.stock_status === "sold_out" || Number(product.stock_quantity) === 0 ? "sold_out" : product.stock_status === "low_stock" || Number(product.stock_quantity) <= Number(product.low_stock_threshold) ? "low_stock" : "in_stock",
     }));
+    if (catalogProducts.length) products = catalogProducts;
   }
   renderProducts();
 });

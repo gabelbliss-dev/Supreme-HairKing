@@ -47,6 +47,10 @@ function showSignedIn(user) {
   document.querySelector("#signed-in-email").textContent = user.email || "";
 }
 
+function goToHomepage() {
+  location.replace("/");
+}
+
 function showSignedOut() {
   form.hidden = false;
   statusPanel.hidden = true;
@@ -128,7 +132,7 @@ form.addEventListener("submit", async (event) => {
       });
       error = result.error;
       if (!error) {
-        if (result.data.session) showSignedIn(result.data.user);
+        if (result.data.session) goToHomepage();
         else showMessage("Account created. Check your email for a confirmation link before signing in.");
       }
     } else if (mode === "reset") {
@@ -144,7 +148,7 @@ form.addEventListener("submit", async (event) => {
         password: document.querySelector("#password").value,
       });
       error = result.error;
-      if (!error) showSignedIn(result.data.user);
+      if (!error) goToHomepage();
     }
 
     if (error) showMessage(authErrorMessage(error), true);
@@ -174,13 +178,13 @@ if (!client) {
       statusPanel.hidden = true;
       setMode("reset");
     } else if (event === "SIGNED_IN" && session?.user && mode !== "reset") {
-      showSignedIn(session.user);
+      goToHomepage();
     } else if (event === "SIGNED_OUT") {
       showSignedOut();
     }
   });
   client.auth.getSession().then(({ data }) => {
-    if (data.session?.user && !recoveryMode) showSignedIn(data.session.user);
+    if (data.session?.user && !recoveryMode) goToHomepage();
   }).catch(() => showMessage("Could not check your account session. Please refresh the page.", true));
 }
 

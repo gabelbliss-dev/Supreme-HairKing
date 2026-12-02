@@ -40,8 +40,8 @@
 
     if (productResult.error) console.warn("Store products could not be loaded.", productResult.error.message);
     else {
-      media.catalogLoaded = true;
       media.catalog = (productResult.data || []).map((product) => ({ ...product, public_image: publicUrl(product.image_path) || media.products[product.name] || productFiles[product.name] || "images/Bone Straight.jpg" }));
+      media.catalogLoaded = media.catalog.length > 0;
       media.catalog.forEach((product) => { media.products[product.name] = product.public_image; });
     }
 
@@ -95,13 +95,6 @@
         const sizeLabel = document.querySelector(".add-size span");
         if (sizeLabel) sizeLabel.textContent = lengths[0];
       }
-    } else if (media.catalogLoaded) {
-      const heroName = document.querySelector("#hero-product-name");
-      const heroPrice = document.querySelector("#hero-product-price");
-      const add = document.querySelector(".add-size");
-      if (heroName) heroName.textContent = "Add a product to get started";
-      if (heroPrice) heroPrice.textContent = "";
-      if (add) add.hidden = true;
     }
     document.dispatchEvent(new CustomEvent("supreme-media-loaded"));
   }).catch((error) => {
